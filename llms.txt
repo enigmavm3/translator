@@ -68,4 +68,5 @@
 ## 其他
 
 - [服務條款](https://triplehai.com/translator/terms.html)
+- [資安與隱私](https://triplehai.com/translator/security.html)
 - [隱私權政策](https://triplehai.com/translator/privacy.html)
