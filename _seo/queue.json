@@ -307,9 +307,9 @@
    ],
    "notes": "醫療 → 「以醫護指示為準」；回報異常時要寫「請聯絡醫護人員／119」。",
    "priority": 80,
-   "status": "queued",
+   "status": "published",
    "serp_checked_on": "2026-11-07",
-   "published_at": null,
+   "published_at": "2026-12-03",
    "failed_reason": null,
    "commit": null,
    "evidence": [
