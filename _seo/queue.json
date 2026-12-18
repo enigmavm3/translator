@@ -1,7 +1,7 @@
 {
  "version": 1,
  "site": "https://triplehai.com/translator/",
- "updated": "2026-11-24",
+ "updated": "2026-12-18",
  "status_values": [
   "queued",
   "in_progress",
@@ -453,6 +453,61 @@
    "why_new_page": "既有頁講宿舍規則的內容；本題是 LINE 群組公告／置頂的操作。⚠️ 產品事實待核（見 notes），未核實前只寫保守做法。"
   },
   {
+   "slug": "line-thai-translation.html",
+   "scenario": "家庭看護／工廠",
+   "page_type": "語言教學",
+   "keyword": {
+    "primary": "LINE 泰文翻譯",
+    "secondary": [
+     "line 泰文翻譯機器人",
+     "中文翻譯泰文 line",
+     "line 泰語翻譯"
+    ]
+   },
+   "search_intent": "雇主或主管想在 LINE 群組裡和泰籍看護、移工用中文↔泰文互相看懂",
+   "title": "LINE 泰文翻譯怎麼用？把翻譯機器人加進群組的 3 個步驟",
+   "internal_links": [
+    "line-translation-guide.html",
+    "phrases-th.html",
+    "line-indonesian-translation.html",
+    "line-vietnamese-translation.html"
+   ],
+   "why_opportunity": "同版型的印尼文頁是產品站曝光最高的一頁；泰文目前沒有承接頁，「line泰文翻譯」只能落在首頁。",
+   "demo_languages": [
+    "泰文"
+   ],
+   "notes": "結構比照 line-indonesian-translation.html，但例句、語言提示要是泰文自己的內容（敬語尾詞 ครับ/ค่ะ 等），不可只換語言名稱。泰文由 agent 回譯自審。",
+   "priority": 115,
+   "status": "queued",
+   "serp_checked_on": null,
+   "published_at": null,
+   "failed_reason": null,
+   "commit": null,
+   "evidence": [
+    {
+     "term": "line泰文翻譯",
+     "source": "GSC 查詢×頁面",
+     "period": "2026-11-19～2026-12-16",
+     "metric": "3 曝光／0 點擊／平均排名 7.0，落在首頁（無專頁）"
+    },
+    {
+     "term": "（頁面層級）phrases-th",
+     "source": "GSC 頁面",
+     "period": "2026-11-19～2026-12-16",
+     "metric": "泰文常用句頁兩個網址合計 178 曝光／1 點擊／排名約 7.8，代表泰文需求存在"
+    },
+    {
+     "term": "（對照）line-indonesian-translation.html",
+     "source": "GSC 頁面",
+     "period": "2026-11-19～2026-12-16",
+     "metric": "同版型印尼文頁 1,426 曝光／15 點擊／排名 8.7；越南文頁僅 64 曝光，泰文量可能介於兩者之間，未驗證"
+    }
+   ],
+   "evidence_level": "ads_gsc",
+   "existing_page": "phrases-th.html",
+   "why_new_page": "phrases-th 是常用句對照；本題是「怎麼在 LINE 群組開始用泰文翻譯」的操作教學，任務不同。發前依 PLAYBOOK 重查 SERP。"
+  },
+  {
    "slug": "guide-agency-bilingual-staff.html",
    "scenario": "仲介",
    "page_type": "情境指南",
@@ -777,9 +832,9 @@
     "英文",
     "泰文"
    ],
-   "notes": "跨站連結可放 https://triplehai.com/love/ 。注意：伴侶群是付費率較低的族群，內容不要過度強調付費。",
+   "notes": "跨站連結可放 https://triplehai.com/love/ 。注意：伴侶群是付費率較低的族群，內容不要過度強調付費。｜2026-12-18 暫停：非核心情境（伴侶／家人／旅遊）且只有 serp_only 證據；先排有 GSC 曝光的題目。可翻案。",
    "priority": 190,
-   "status": "queued",
+   "status": "paused",
    "serp_checked_on": "2026-11-07",
    "published_at": null,
    "failed_reason": null,
@@ -820,9 +875,9 @@
     "英文",
     "越南文"
    ],
-   "notes": "跨站連結可放 https://triplehai.com/love/ 。",
+   "notes": "跨站連結可放 https://triplehai.com/love/ 。｜2026-12-18 暫停：非核心情境（伴侶／家人／旅遊）且只有 serp_only 證據；先排有 GSC 曝光的題目。可翻案。",
    "priority": 200,
-   "status": "queued",
+   "status": "paused",
    "serp_checked_on": "2026-11-07",
    "published_at": null,
    "failed_reason": null,
@@ -863,9 +918,9 @@
     "越南文",
     "印尼文"
    ],
-   "notes": "用「新住民」「配偶」，不用貶抑稱呼；數字要附內政部來源＋查證日期，查不到就不寫數字。",
+   "notes": "用「新住民」「配偶」，不用貶抑稱呼；數字要附內政部來源＋查證日期，查不到就不寫數字。｜2026-12-18 暫停：非核心情境（伴侶／家人／旅遊）且只有 serp_only 證據；先排有 GSC 曝光的題目。可翻案。",
    "priority": 210,
-   "status": "queued",
+   "status": "paused",
    "serp_checked_on": "2026-11-07",
    "published_at": null,
    "failed_reason": null,
@@ -907,9 +962,9 @@
     "英文",
     "印尼文"
    ],
-   "notes": "提醒：對方要有 LINE 才能進群組；不保證對方國家普遍使用 LINE，照實寫。",
+   "notes": "提醒：對方要有 LINE 才能進群組；不保證對方國家普遍使用 LINE，照實寫。｜2026-12-18 暫停：非核心情境（伴侶／家人／旅遊）且只有 serp_only 證據；先排有 GSC 曝光的題目。可翻案。",
    "priority": 220,
-   "status": "queued",
+   "status": "paused",
    "serp_checked_on": "2026-11-07",
    "published_at": null,
    "failed_reason": null,
@@ -949,9 +1004,9 @@
    "demo_languages": [
     "泰文"
    ],
-   "notes": "跨站：旅遊站 https://triplehai.com/travel/ 已有包車、住宿、交朋友、總覽 4 篇，本頁只講預約與改期，避免撞題，並連過去。泰文句子沒把握就刪。",
+   "notes": "跨站：旅遊站 https://triplehai.com/travel/ 已有包車、住宿、交朋友、總覽 4 篇，本頁只講預約與改期，避免撞題，並連過去。泰文句子沒把握就刪。｜2026-12-18 暫停：非核心情境（伴侶／家人／旅遊）且只有 serp_only 證據；先排有 GSC 曝光的題目。可翻案。",
    "priority": 230,
-   "status": "queued",
+   "status": "paused",
    "serp_checked_on": "2026-11-07",
    "published_at": null,
    "failed_reason": null,
@@ -991,9 +1046,9 @@
    "demo_languages": [
     "日文"
    ],
-   "notes": "日文不是主力六語：頁面只能寫「也能翻日文、韓文等」，不可暗示日文是主力。日文句子沒把握就刪。放最後，前 23 篇成效出來再決定要不要發（可翻案）。",
+   "notes": "日文不是主力六語：頁面只能寫「也能翻日文、韓文等」，不可暗示日文是主力。日文句子沒把握就刪。放最後，前 23 篇成效出來再決定要不要發（可翻案）。｜2026-12-18 暫停：非核心情境（伴侶／家人／旅遊）且只有 serp_only 證據；先排有 GSC 曝光的題目。可翻案。",
    "priority": 240,
-   "status": "queued",
+   "status": "paused",
    "serp_checked_on": "2026-11-07",
    "published_at": null,
    "failed_reason": null,
