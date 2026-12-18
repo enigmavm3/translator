@@ -29,6 +29,8 @@ BASE = "https://triplehai.com/translator/"
 CTA = "https://lin.ee/vX3Iv8U"
 GA4 = "G-Z9PB2VHZMN"
 AW_LISTENER = "AW-18387420345/MrKQCIS7g-YcELmJ579E"
+# 字數與 FAQ 題數只是提醒線：未達或不在範圍只給 WARN，不擋發文（2026-12-18 站長決定，
+# 避免為了過門檻灌水擴寫或硬湊問答）。FAQ 若存在，與 JSON-LD 的一致性仍是 FAIL。
 MIN_CJK = 1200
 FAQ_MIN, FAQ_MAX = 3, 5
 FORBIDDEN_FILES = {"index.html", "cta-ab.js", "pricing.html", "privacy.html", "terms.html"}
@@ -327,25 +329,45 @@ def check_jsonld(r: Report, p: Page, legacy: bool) -> None:
             if isinstance(t, list):
                 t = t[0]
             types[t] = node
-    need = ("Article", "FAQPage", "BreadcrumbList")
+    # FAQ 不是必備：頁面有可見問答（.faq-item h3）才要求 FAQPage；兩者都沒有只給 WARN。
+    has_visible_faq = bool(p.faq_h3)
+    need = ("Article", "FAQPage", "BreadcrumbList") if has_visible_faq else ("Article", "BreadcrumbList")
     missing = [t for t in need if t not in types]
     if missing:
-        (r.warn if legacy else r.fail)("JSON-LD 類型", f"缺 {missing}（現有 {sorted(types)}）")
+        detail = f"缺 {missing}（現有 {sorted(types)}）"
+        if "FAQPage" in missing:
+            detail += f"；頁面有 {len(p.faq_h3)} 題 .faq-item 問答，就必須有 FAQPage JSON-LD"
+        (r.warn if legacy else r.fail)("JSON-LD 類型", detail)
         if legacy:
             r.ok("JSON-LD 解析", f"{len(p.ldjson)} 段")
             return
     else:
         r.ok("JSON-LD 解析", f"{len(p.ldjson)} 段：{', '.join(sorted(types))}")
+    if "FAQPage" not in types and not has_visible_faq:
+        r.warn("FAQ 題數", "0 題：沒有 FAQ 區塊、也沒有 FAQPage JSON-LD（提醒，不擋發文；"
+                          "有讀者真的會問的問題才放問答，不為湊數硬加）")
     if "FAQPage" in types:
         qs = types["FAQPage"].get("mainEntity", [])
         names = [q.get("name", "").strip() for q in qs]
-        if not (FAQ_MIN <= len(names) <= FAQ_MAX):
-            (r.warn if legacy else r.fail)("FAQ 題數", f"{len(names)} 題（應 {FAQ_MIN}–{FAQ_MAX}）")
+        if not names:
+            (r.warn if legacy else r.fail)("FAQ 一致性", "FAQPage JSON-LD 沒有任何題目（mainEntity 是空的）："
+                                                     "有問答就把題目放進去，沒有問答就整段 FAQPage 刪掉")
+        elif not (FAQ_MIN <= len(names) <= FAQ_MAX):
+            r.warn("FAQ 題數", f"{len(names)} 題（建議 {FAQ_MIN}–{FAQ_MAX} 題；提醒，不擋發文）")
+        # 雙向比對（2026-12-18 站長決定）：頁面 .faq-item h3 與 JSON-LD 題目集合（去空白後）必須完全相同
         visible = {re.sub(r"\s+", "", h) for h in p.faq_h3}
-        notshown = [n for n in names if re.sub(r"\s+", "", n) not in visible]
-        if notshown:
-            (r.warn if legacy else r.fail)("FAQ 一致性", f"JSON-LD 題目在頁面 .faq-item h3 找不到：{notshown}")
-        elif FAQ_MIN <= len(names) <= FAQ_MAX:
+        in_ld = {re.sub(r"\s+", "", n) for n in names}
+        only_ld = [n for n in names if re.sub(r"\s+", "", n) not in visible]
+        only_page = [h.strip() for h in p.faq_h3 if re.sub(r"\s+", "", h) not in in_ld]
+        if names and (only_ld or only_page):
+            parts = []
+            if only_ld:
+                parts.append(f"JSON-LD 有、頁面沒有：{only_ld}")
+            if only_page:
+                parts.append(f"頁面有、JSON-LD 沒有：{only_page}")
+            (r.warn if legacy else r.fail)("FAQ 一致性", "頁面 .faq-item h3 與 FAQPage JSON-LD 題目必須完全相同；"
+                                                     + "；".join(parts))
+        elif names:
             r.ok("FAQ", f"{len(names)} 題，與頁面一致")
     if "Article" in types and not legacy:
         art = types["Article"]
@@ -406,12 +428,12 @@ def check_links(r: Report, p: Page, page: Path) -> None:
         r.warn("跨站連結", f"{sorted(set(ext))} 不在本 repo，未檢查（love／travel 站請人工確認存在）")
 
 
-def check_wordcount(r: Report, p: Page, legacy: bool) -> None:
+def check_wordcount(r: Report, p: Page) -> None:
     n = cjk_count(" ".join(p.text))
     if n >= MIN_CJK:
-        r.ok("字數", f"主內容中文字 {n}（門檻 {MIN_CJK}）")
+        r.ok("字數", f"主內容中文字 {n}（提醒線 {MIN_CJK}）")
     else:
-        (r.warn if legacy else r.fail)("字數", f"主內容中文字 {n}，未達 {MIN_CJK}")
+        r.warn("字數", f"主內容中文字 {n}，未達 {MIN_CJK}（提醒，不擋發文；答案講完就停，不為字數擴寫）")
 
 
 def check_cta(r: Report, p: Page, legacy: bool) -> None:
@@ -564,7 +586,7 @@ def check_page(path: Path, legacy: bool, guard: bool) -> Report:
     check_head(r, p, raw, path, legacy)
     check_jsonld(r, p, legacy)
     check_links(r, p, path)
-    check_wordcount(r, p, legacy)
+    check_wordcount(r, p)
     check_cta(r, p, legacy)
     check_title_dup(r, p, path)
     if not legacy:

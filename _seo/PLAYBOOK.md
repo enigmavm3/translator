@@ -87,9 +87,10 @@ TODAY=$(TZ=Asia/Taipei date +%F); DOW=$(TZ=Asia/Taipei date +%u)   # DOW=1 是�
 ```bash
 python3 _seo/check.py <slug> --guard
 ```
-檢查項目：紅線字 grep、head／meta（GA4、轉換監聽器、cta-ab.js、canonical、og）、JSON-LD 能解析且有 Article／FAQPage／BreadcrumbList、FAQ 3–5 題且與頁面一致、站內連結與錨點都存在、主內容中文字 ≥1,200、`https://lin.ee/vX3Iv8U` ≥2 個且沒有其他 lin.ee、與既有頁標題不重複、sitemap 合法且已收錄新頁、llms.txt 已收錄、git 工作樹只動了允許的檔案。
+檢查項目：紅線字 grep、head／meta（GA4、轉換監聽器、cta-ab.js、canonical、og）、JSON-LD 能解析且有 Article／BreadcrumbList（頁面有 FAQ 區塊時另須有 FAQPage，且兩邊題目雙向一致：任一邊多出題目都 FAIL）、站內連結與錨點都存在、`https://lin.ee/vX3Iv8U` ≥2 個且沒有其他 lin.ee、與既有頁標題不重複、sitemap 合法且已收錄新頁、llms.txt 已收錄、git 工作樹只動了允許的檔案。
+只提醒、不擋發文（WARN）：主內容中文字未達 1,200、FAQ 題數不在 3–5 題（含完全沒有 FAQ）。（2026-12-18 站長決定）
 - 有 FAIL：照訊息修正後重跑，**最多修 3 輪**。3 輪後仍 FAIL → 失敗處理。
-- WARN 不擋發布，但要逐條判斷，並寫進 log 的 `warnings`。
+- WARN 不擋發布，但要逐條判斷，並寫進 log 的 `warnings`。字數、問答題數的 WARN 一律照原文寫進 `warnings`（週報會列出），**不要為了消掉這兩個 WARN 去擴寫或加問答**。
 - **不准為了過檢查去改 check.py**，也不准用 `--legacy`。
 
 ### 3-8 寫 log、更新佇列、commit、push
@@ -117,7 +118,8 @@ python3 _seo/check.py <slug> --guard
   - <title>｜<url>｜關鍵字：<keyword>｜情境：<scenario>｜中文字 <n>｜內連自 <…>
 - 失敗或跳過：<slug：原因>（無則寫「無」）
 - 外語自審：保留 X 句、刪除 Y 句；最沒把握：<語言>
-- WARN 摘要：<…>（無則寫「無」）
+- 檢查提醒（字數、問答題數）：<slug>：中文字 <n>（未達 1,200）／問答 <n> 題（不在 3–5）（從 log 的 `warnings` 取；無則寫「無」）
+- 其他 WARN 摘要：<…>（無則寫「無」）
 - 佇列：已發布 A／24、剩 queued B 題，預計 C 週發完；下兩題：<slug>、<slug>
 - 需要人處理：<例如 update_existing、產品事實待核、法規來源找不到>（無則寫「無」）
 ```
@@ -139,9 +141,12 @@ python3 _seo/check.py <slug> --guard
 ## 5. 內容品質與文案紅線
 
 ### 5-1 內容
-- 主內容中文字 **≥1,200**（`check.py` 只數中文字；建議 1,800–2,800）。
+- **答案講完就停，不為字數擴寫。** `check.py` 只數中文字，未達 1,200 會給提醒（WARN，不擋發文），照實記進 log 即可。
 - 先解決搜尋者的問題，再帶產品。產品段落佔全文約兩成以內，語氣是「這樣做會比較順」，不是推銷。
-- 必須有：實用步驟或清單、**可直接複製的中文訊息或句型**（`msg-box`）、FAQ 3–5 題（頁面 `.faq-item` 與 FAQPage JSON-LD 題目文字完全一致，JSON-LD 答案用純文字）。
+- 必須有：實用步驟或清單、**可直接複製的中文訊息或句型**（`msg-box`）。
+- 常見問題（FAQ）：**有讀者真的會問的問題才放，不為湊數硬加**；題數不在 3–5 題（含不放）只會得到提醒。
+  - 有放：頁面 `.faq-item` 與 FAQPage JSON-LD 的題目必須是同一組、文字完全一致（雙向比對：JSON-LD 多一題或頁面多一題都會 FAIL），JSON-LD 答案用純文字；模板多出來的 `{{FAQ_Q3}}` 等佔位要在 JSON-LD 與頁面兩邊一起刪掉。
+  - 不放：FAQPage 那段 JSON-LD、整個 FAQ 區塊、「這篇能幫你做什麼」裡指向 `#faq` 的那一項要一起刪；模板的「資料來源」`source-box` 放在 FAQ 區塊裡，有來源就移到上一段保留。
 - 至少 2 個 CTA，連結一律 `https://lin.ee/vX3Iv8U`（模板已放 2 個）。
 - 示範對話用模板的 `demo-chat` 區塊，每個都要有含「示範」的 `demo-label`，下方附「以上為示範對話，實際翻譯會依對話內容略有不同。」
 - 價值主張一致：capability（各打各的母語、自動互譯、不用下載設定）與 value（省時間、少誤會、雙方安心），不寫技術細節或隱私細節。
