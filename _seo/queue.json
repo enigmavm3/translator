@@ -501,11 +501,179 @@
      "source": "GSC 頁面",
      "period": "2026-11-19～2026-12-16",
      "metric": "同版型印尼文頁 1,426 曝光／15 點擊／排名 8.7；越南文頁僅 64 曝光，泰文量可能介於兩者之間，未驗證"
+    },
+    {
+     "term": "line 泰文 翻譯／line 中 泰 翻譯／line 泰文 翻譯 機器人",
+     "source": "Google Ads 搜尋字詞報表（讀取日 2026-12-18，只讀點擊前 100 列／共 913 列）",
+     "period": "最近 30 天（至 2026-12-17）",
+     "metric": "合計 25 點擊／65 曝光"
     }
    ],
    "evidence_level": "ads_gsc",
    "existing_page": "phrases-th.html",
    "why_new_page": "phrases-th 是常用句對照；本題是「怎麼在 LINE 群組開始用泰文翻譯」的操作教學，任務不同。發前依 PLAYBOOK 重查 SERP。"
+  },
+  {
+   "slug": "line-japanese-translation.html",
+   "scenario": "跨國溝通",
+   "page_type": "語言教學",
+   "keyword": {
+    "primary": "LINE 日文翻譯",
+    "secondary": [
+     "line 日文翻譯機器人",
+     "line 中日翻譯"
+    ]
+   },
+   "search_intent": "想在 LINE 聊天或群組裡中文↔日文互相看懂的人",
+   "title": "LINE 日文翻譯怎麼用？把翻譯機器人加進群組的 3 個步驟",
+   "internal_links": [
+    "line-translation-guide.html",
+    "guide-line-builtin-translation.html",
+    "line-indonesian-translation.html"
+   ],
+   "why_opportunity": "廣告端有人搜也有人點，站上沒有日文承接頁。",
+   "demo_languages": [
+    "日文"
+   ],
+   "notes": "結構比照 line-indonesian-translation.html，例句與語言提示要是日文自己的內容（敬體／常體），不可只換語言名稱。發前先依手冊第 4 節確認日文是現行支援語言，不是就標 failed 不發。",
+   "priority": 116,
+   "status": "queued",
+   "serp_checked_on": null,
+   "published_at": null,
+   "failed_reason": null,
+   "commit": null,
+   "evidence": [
+    {
+     "term": "line 日文 翻譯 機器人",
+     "source": "Google Ads 搜尋字詞報表（讀取日 2026-12-18，只讀點擊前 100 列／共 913 列）",
+     "period": "最近 30 天（至 2026-12-17）",
+     "metric": "8 點擊／37 曝光"
+    },
+    {
+     "term": "line 日文 翻譯",
+     "source": "Google Ads 搜尋字詞報表（讀取日 2026-12-18，只讀點擊前 100 列／共 913 列）",
+     "period": "最近 30 天（至 2026-12-17）",
+     "metric": "5 點擊／32 曝光"
+    }
+   ],
+   "evidence_level": "ads_gsc",
+   "existing_page": "guide-line-builtin-translation.html",
+   "why_new_page": "內建翻譯頁講 LINE 自己的功能；本題是中日群組翻譯的操作教學。"
+  },
+  {
+   "slug": "guide-indonesian-translation-app.html",
+   "scenario": "家庭看護",
+   "page_type": "情境指南",
+   "keyword": {
+    "primary": "中文翻譯印尼文 app",
+    "secondary": [
+     "印尼文翻譯中文 app",
+     "語音翻譯印尼文",
+     "中文翻譯印尼文 app 推薦"
+    ]
+   },
+   "search_intent": "雇主想找能和印尼看護溝通的翻譯工具，正在比較 app 和其他做法",
+   "title": "中文翻譯印尼文用哪種工具？翻譯 app、LINE 內建翻譯、群組翻譯機器人怎麼選",
+   "internal_links": [
+    "line-indonesian-translation.html",
+    "guide-choose-line-group-translator.html",
+    "phrases.html"
+   ],
+   "why_opportunity": "「印尼文翻譯 app」這組字廣告端曝光合計超過 160 次，站上沒有從「選工具」角度寫的頁。",
+   "demo_languages": [
+    "印尼文"
+   ],
+   "notes": "不點名、不貶低任何 app；寫各種做法適合的情況與自己不適用的情況。不寫「最好」「推薦第一名」。",
+   "priority": 117,
+   "status": "queued",
+   "serp_checked_on": null,
+   "published_at": null,
+   "failed_reason": null,
+   "commit": null,
+   "evidence": [
+    {
+     "term": "印尼 文 翻譯 中文 app",
+     "source": "Google Ads 搜尋字詞報表（讀取日 2026-12-18，只讀點擊前 100 列／共 913 列）",
+     "period": "最近 30 天（至 2026-12-17）",
+     "metric": "11 點擊／37 曝光"
+    },
+    {
+     "term": "中文 翻譯 印尼 文 app",
+     "source": "Google Ads 搜尋字詞報表（讀取日 2026-12-18，只讀點擊前 100 列／共 913 列）",
+     "period": "最近 30 天（至 2026-12-17）",
+     "metric": "6 點擊／44 曝光"
+    },
+    {
+     "term": "中文 翻譯 印尼 文 app 免費",
+     "source": "Google Ads 搜尋字詞報表（讀取日 2026-12-18，只讀點擊前 100 列／共 913 列）",
+     "period": "最近 30 天（至 2026-12-17）",
+     "metric": "5 點擊／53 曝光"
+    },
+    {
+     "term": "中文 翻譯 印尼 文 app 推薦",
+     "source": "Google Ads 搜尋字詞報表（讀取日 2026-12-18，只讀點擊前 100 列／共 913 列）",
+     "period": "最近 30 天（至 2026-12-17）",
+     "metric": "5 點擊／29 曝光"
+    },
+    {
+     "term": "語音 翻譯 印尼 文",
+     "source": "Google Ads 搜尋字詞報表（讀取日 2026-12-18，只讀點擊前 100 列／共 913 列）",
+     "period": "最近 30 天（至 2026-12-17）",
+     "metric": "6 點擊／23 曝光"
+    }
+   ],
+   "evidence_level": "ads_gsc",
+   "existing_page": "line-indonesian-translation.html",
+   "why_new_page": "既有頁是 LINE 群組翻譯的操作教學；本題是找工具的人在比較 app 與其他做法，任務不同。"
+  },
+  {
+   "slug": "guide-migrant-worker-translation-app.html",
+   "scenario": "家庭看護／工廠",
+   "page_type": "情境指南",
+   "keyword": {
+    "primary": "外勞翻譯 app",
+    "secondary": [
+     "移工 翻譯 app",
+     "越南 翻譯 app",
+     "外籍看護 翻譯 app"
+    ]
+   },
+   "search_intent": "雇主或主管想找和移工溝通用的翻譯工具",
+   "title": "和外籍移工溝通用什麼翻譯工具？翻譯 app 與 LINE 群組翻譯的適用情況",
+   "internal_links": [
+    "line-translation-guide.html",
+    "for-factories.html",
+    "guide-choose-line-group-translator.html"
+   ],
+   "why_opportunity": "廣告端有搜尋與點擊；量比前幾題小，排在後面。",
+   "demo_languages": [
+    "越南文",
+    "印尼文"
+   ],
+   "notes": "與 guide-indonesian-translation-app.html 區隔：那頁只講印尼文，本頁講多國籍移工、工廠與家庭兩種場合。若寫出來重疊超過一半就標 failed 不發。標題與內文用「移工」為主，「外勞」只在引用搜尋字時出現。",
+   "priority": 118,
+   "status": "queued",
+   "serp_checked_on": null,
+   "published_at": null,
+   "failed_reason": null,
+   "commit": null,
+   "evidence": [
+    {
+     "term": "外 勞 翻譯 app",
+     "source": "Google Ads 搜尋字詞報表（讀取日 2026-12-18，只讀點擊前 100 列／共 913 列）",
+     "period": "最近 30 天（至 2026-12-17）",
+     "metric": "5 點擊／17 曝光"
+    },
+    {
+     "term": "越南 翻譯 app",
+     "source": "Google Ads 搜尋字詞報表（讀取日 2026-12-18，只讀點擊前 100 列／共 913 列）",
+     "period": "最近 30 天（至 2026-12-17）",
+     "metric": "6 點擊／24 曝光"
+    }
+   ],
+   "evidence_level": "ads_gsc",
+   "existing_page": "guide-choose-line-group-translator.html",
+   "why_new_page": "既有頁比較的是 LINE 群組翻譯機器人之間怎麼選；本題是還沒決定用哪一類工具的人。"
   },
   {
    "slug": "guide-agency-bilingual-staff.html",
