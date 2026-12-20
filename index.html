@@ -268,6 +268,16 @@
       letter-spacing: -.055em;
     }
 
+    /* h1 內的小字標：把 h1 繼承下來的字型設定還原成 hero 原本的文字環境，內層沿用 .eyebrow 樣式 */
+    h1 .h1-eyebrow-line {
+      display: block;
+      font-family: "Noto Sans TC", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: normal;
+      letter-spacing: normal;
+    }
+
     h1 .accent {
       position: relative;
       display: inline-block;
@@ -1257,8 +1267,7 @@
     <section class="hero">
       <div class="hero-inner">
         <div class="hero-copy">
-          <div class="eyebrow">LINE 群組翻譯・家庭照顧的溝通夥伴</div>
-          <h1>用翻譯小幫手，<br>外籍移工變<span class="accent">大幫手！</span></h1>
+          <h1><span class="h1-eyebrow-line"><span class="eyebrow">LINE 群組翻譯機器人</span></span> 用翻譯小幫手，<br>外籍移工變<span class="accent">大幫手！</span></h1>
           <p class="hero-lead"><strong>你只要說中文，外籍幫手就聽懂你要她做的事情。</strong><br>少一點猜測，多一點放心，照顧從此更有默契。</p>
 
           <div class="hero-actions">
