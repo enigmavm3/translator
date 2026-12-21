@@ -478,9 +478,9 @@
    ],
    "notes": "結構比照 line-indonesian-translation.html，但例句、語言提示要是泰文自己的內容（敬語尾詞 ครับ/ค่ะ 等），不可只換語言名稱。泰文由 agent 回譯自審。",
    "priority": 115,
-   "status": "queued",
-   "serp_checked_on": null,
-   "published_at": null,
+   "status": "published",
+   "serp_checked_on": "2026-12-21",
+   "published_at": "2026-12-21",
    "failed_reason": null,
    "commit": null,
    "evidence": [
