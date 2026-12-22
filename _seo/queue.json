@@ -537,9 +537,9 @@
    ],
    "notes": "結構比照 line-indonesian-translation.html，例句與語言提示要是日文自己的內容（敬體／常體），不可只換語言名稱。發前先依手冊第 4 節確認日文是現行支援語言，不是就標 failed 不發。",
    "priority": 116,
-   "status": "queued",
+   "status": "published",
    "serp_checked_on": null,
-   "published_at": null,
+   "published_at": "2026-12-22",
    "failed_reason": null,
    "commit": null,
    "evidence": [
