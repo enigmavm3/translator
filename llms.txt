@@ -70,6 +70,7 @@
 - [LINE 群組公告怎麼設？重要規定置頂，讓不同語言的成員都看得懂](https://triplehai.com/translator/guide-line-announcement.html)：LINE 公告的設定、取消與 5 則上限（依 LINE 說明中心與官方部落格），多語群組置頂的三種做法（含把翻譯小幫手的譯文直接設為公告、記事本貼文不會被翻譯），公告寫法五原則，8 則可複製的中文公告與越南文、印尼文示範對話；附勞動部住宿管理規則須以移工易懂文字公告的來源。
 - [LINE 泰文翻譯怎麼用？把翻譯機器人加進群組的 3 個步驟](https://triplehai.com/translator/line-thai-translation.html)：在 LINE 群組裡中文↔泰文自動互譯的 3 步設定、泰文禮貌語尾（ครับ／ค่ะ）、時間寫 24 小時制數字與長輩稱呼的提醒、6 則可複製的中文訊息，與照護／工廠泰文示範對話（情境示意）。
 - [LINE 日文翻譯怎麼用？和日本客戶、朋友在群組裡中日自動互譯的 3 個步驟](https://triplehai.com/translator/line-japanese-translation.html)：在 LINE 群組裡中文↔日文自動互譯的 3 步設定、日文漢字別用中文猜、敬體與「さん」、台日時差 1 小時的寫法提醒、6 則可複製的中文訊息，與商務／朋友日文示範對話（情境示意）。
+- [冬至湯圓怎麼跟外籍看護說？豬肉先講、長輩切小塊（印尼、越南、英文句子）](https://triplehai.com/translator/guide-caregiver-dongzhi.html)：冬至煮湯圓前要跟外籍看護講的兩件事（有沒有豬肉、長輩那碗怎麼吃），6 句中文、印尼文、越南文、英文對照句子，吞嚥困難長輩先別吃湯圓與噎到打 119 的提醒，以及怎麼用 wedang ronde、chè trôi nước、ginataang bilo-bilo 介紹湯圓；附勞動部、臺北市衛生局與醫院衛教來源。
 
 ## 其他
 

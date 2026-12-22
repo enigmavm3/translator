@@ -561,6 +561,50 @@
    "why_new_page": "內建翻譯頁講 LINE 自己的功能；本題是中日群組翻譯的操作教學。"
   },
   {
+   "slug": "guide-caregiver-dongzhi.html",
+   "scenario": "家庭看護",
+   "page_type": "情境指南",
+   "keyword": {
+    "primary": "冬至湯圓 外籍看護",
+    "secondary": [
+     "湯圓 印尼文",
+     "冬至 印尼文 怎麼說",
+     "印尼看護 不吃豬肉 湯圓"
+    ]
+   },
+   "search_intent": "冬至要煮湯圓，想知道怎麼跟外籍看護講有沒有豬肉、長輩怎麼吃",
+   "title": "冬至湯圓怎麼跟外籍看護說？豬肉先講、長輩切小塊（印尼、越南、英文句子）",
+   "internal_links": [
+    "guide-caregiver-ramadan.html",
+    "guide-caregiver-first-week.html",
+    "phrases.html",
+    "phrases-vi.html",
+    "case-emergency.html"
+   ],
+   "why_opportunity": "第一頁是各國湯圓文化文章與營養、噎到新聞，沒有教雇主怎麼跟看護講的頁，也沒有可複製的外語句子。",
+   "demo_languages": [
+    "印尼文"
+   ],
+   "notes": "用戶 12/22 指示的季節題",
+   "priority": 114,
+   "status": "published",
+   "serp_checked_on": "2026-12-22",
+   "published_at": "2026-12-22",
+   "failed_reason": null,
+   "commit": null,
+   "evidence": [
+    {
+     "term": "冬至湯圓 外籍看護 怎麼說 印尼文 豬肉",
+     "source": "Google 第一頁實查",
+     "period": "2026-12-22",
+     "metric": "第一頁沒有承接這個任務的頁（見 why_opportunity）；沒有 GSC／Ads 資料，需求量未驗證"
+    }
+   ],
+   "evidence_level": "serp_only",
+   "existing_page": null,
+   "why_new_page": "齋戒月頁講作息與開齋節，本題是冬至煮湯圓當天要交代的事，任務不同。"
+  },
+  {
    "slug": "guide-indonesian-translation-app.html",
    "scenario": "家庭看護",
    "page_type": "情境指南",
