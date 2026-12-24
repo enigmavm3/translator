@@ -629,9 +629,9 @@
    ],
    "notes": "不點名、不貶低任何 app；寫各種做法適合的情況與自己不適用的情況。不寫「最好」「推薦第一名」。",
    "priority": 117,
-   "status": "queued",
-   "serp_checked_on": null,
-   "published_at": null,
+   "status": "published",
+   "serp_checked_on": "2026-12-24",
+   "published_at": "2026-12-24",
    "failed_reason": null,
    "commit": null,
    "evidence": [

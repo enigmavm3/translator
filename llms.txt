@@ -71,6 +71,7 @@
 - [LINE 泰文翻譯怎麼用？把翻譯機器人加進群組的 3 個步驟](https://triplehai.com/translator/line-thai-translation.html)：在 LINE 群組裡中文↔泰文自動互譯的 3 步設定、泰文禮貌語尾（ครับ／ค่ะ）、時間寫 24 小時制數字與長輩稱呼的提醒、6 則可複製的中文訊息，與照護／工廠泰文示範對話（情境示意）。
 - [LINE 日文翻譯怎麼用？和日本客戶、朋友在群組裡中日自動互譯的 3 個步驟](https://triplehai.com/translator/line-japanese-translation.html)：在 LINE 群組裡中文↔日文自動互譯的 3 步設定、日文漢字別用中文猜、敬體與「さん」、台日時差 1 小時的寫法提醒、6 則可複製的中文訊息，與商務／朋友日文示範對話（情境示意）。
 - [冬至湯圓怎麼跟外籍看護說？豬肉先講、長輩切小塊（印尼、越南、英文句子）](https://triplehai.com/translator/guide-caregiver-dongzhi.html)：冬至煮湯圓前要跟外籍看護講的兩件事（有沒有豬肉、長輩那碗怎麼吃），6 句中文、印尼文、越南文、英文對照句子，吞嚥困難長輩先別吃湯圓與噎到打 119 的提醒，以及怎麼用 wedang ronde、chè trôi nước、ginataang bilo-bilo 介紹湯圓；附勞動部、臺北市衛生局與醫院衛教來源。
+- [中文翻譯印尼文用哪種工具？翻譯 App、LINE 內建翻譯、群組翻譯機器人怎麼選](https://triplehai.com/translator/guide-indonesian-translation-app.html)：和印尼看護、幫傭溝通的三種做法（翻譯 App、LINE 內建翻譯、LINE 群組翻譯機器人）各自適合的情況與限制、一張比較表、3 個判斷問題（多常溝通、面對面或 LINE 上、群組裡有誰）、兩種並用的做法、5 則可複製的中文訊息與印尼文示範對話。
 
 ## 其他
 
