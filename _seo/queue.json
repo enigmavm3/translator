@@ -696,9 +696,9 @@
    ],
    "notes": "與 guide-indonesian-translation-app.html 區隔：那頁只講印尼文，本頁講多國籍移工、工廠與家庭兩種場合。若寫出來重疊超過一半就標 failed 不發。標題與內文用「移工」為主，「外勞」只在引用搜尋字時出現。",
    "priority": 118,
-   "status": "queued",
-   "serp_checked_on": null,
-   "published_at": null,
+   "status": "published",
+   "serp_checked_on": "2026-12-28",
+   "published_at": "2026-12-28",
    "failed_reason": null,
    "commit": null,
    "evidence": [
