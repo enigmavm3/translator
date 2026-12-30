@@ -74,6 +74,12 @@
 - [中文翻譯印尼文用哪種工具？翻譯 App、LINE 內建翻譯、群組翻譯機器人怎麼選](https://triplehai.com/translator/guide-indonesian-translation-app.html)：和印尼看護、幫傭溝通的三種做法（翻譯 App、LINE 內建翻譯、LINE 群組翻譯機器人）各自適合的情況與限制、一張比較表、3 個判斷問題（多常溝通、面對面或 LINE 上、群組裡有誰）、兩種並用的做法、5 則可複製的中文訊息與印尼文示範對話。
 - [和外籍移工溝通用什麼翻譯工具？翻譯 App 與 LINE 群組翻譯的適用情況](https://triplehai.com/translator/guide-migrant-worker-translation-app.html)：按面對面、一對一傳訊、一群人多種語言、要留紀錄等場合，說明翻譯 App 與 LINE 群組翻譯機器人各適合哪一種，附工廠與家庭可複製的中文訊息及越南文、印尼文示範。
 
+## 立場文章
+
+- [孩子變少、長輩變多，台灣需要他們](https://triplehai.com/translator/story-taiwan-needs-migrant-workers.html)：內政部、國發會、主計總處、衛福部與勞動部的官方數字（高齡人口占比、出生數、工作年齡人口、長照需求、移工人數），說明台灣和移工互相需要；附資料來源。
+- [雇主和看護，從來不是對立的兩邊](https://triplehai.com/translator/story-employers-and-caregivers.html)：請看護的家庭與看護不是對立的兩邊，以一個家庭的情境示意說明雇主和看護是一起把長輩顧好的人；附勞動部資料來源。
+- [願意來台灣工作的人，我們幫他們早點聽懂、溝通順暢](https://triplehai.com/translator/story-what-we-do.html)：翻譯小幫手團隊的立場：幫願意來台灣工作的人早點聽懂、溝通順暢；以一句「你不用招呼她」的情境示意說明 LINE 群組翻譯怎麼減少誤會，並列出官網免費資源與政府入國講習、1955 專線。
+
 ## 其他
 
 - [服務條款](https://triplehai.com/translator/terms.html)

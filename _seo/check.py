@@ -27,6 +27,10 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://triplehai.com/translator/"
 CTA = "https://lin.ee/vX3Iv8U"
+# 立場文章頁（檔名 story-*.html）專用加好友管道：2026-12-21 用戶指示為立場文章開「官網文章頁」管道（LINE 管道 ID 7518003）。
+# 只有 story-*.html 改認這條；其他頁仍只認 CTA。廣告流量的 LIFF 切換由頁內腳本先換回 CTA 再交給 cta-ab.js。
+STORY_CTA = "https://lin.ee/5jNoQ1L"
+STORY_GLOB = "story-*.html"
 GA4 = "G-Z9PB2VHZMN"
 AW_LISTENER = "AW-18387420345/MrKQCIS7g-YcELmJ579E"
 # 字數與 FAQ 題數只是提醒線：未達或不在範圍只給 WARN，不擋發文（2026-12-18 站長決定，
@@ -46,7 +50,8 @@ REDLINES: list[tuple[str, str, str]] = [
     ("年繳說法", r"省\s*[2兩二]\s*個月|10\s*個月價", "年繳只能寫「83 折」"),
     ("訂閱自動扣款", NEG + r"(自動續約|自動續訂|定期定額|訂閱制)", "不可寫訂閱制／自動續約／定期定額"),
     ("三年經驗", r"三年.{0,8}(bot|機器人|翻譯)|(bot|機器人|翻譯).{0,8}三年", "不可宣稱做 bot 三年"),
-    ("語言數量誇大", r"(數十|幾十|上百|一百多|百多|近百|\d{2,3}\s*[多餘+]?\s*)種\s*語|\d{2,3}\s*[多餘+]?\s*國\s*語", "只寫主力六語＋「也能翻日文、韓文等」"),
+    # 「國語」分支加 (?<!\d)：避免「1955 多國語專線」的「955 多國語」誤判（2026-12-21）
+    ("語言數量誇大", r"(數十|幾十|上百|一百多|百多|近百|\d{2,3}\s*[多餘+]?\s*)種\s*語|(?<!\d)\d{2,3}\s*[多餘+]?\s*國\s*語", "只寫主力六語＋「也能翻日文、韓文等」"),
     ("絕對用語", r"最好|唯一|最佳|最強|最便宜|第一名|No\.?\s?1|最高品質|最準", "不寫最好／唯一／最佳等"),
     ("對手名稱", r"T2GO|Echonora|JFETEK|傑飛特|捷飛特|Ligo|轉譯站|翻譯麻糬|BoBi|CareLog|萬語通|譯靈|Transform", "不點名、不貶低對手"),
     ("捏造見證", r"真實案例|真實故事|用戶見證|使用者見證|好評如潮|屢獲|五星好評|準確率|滿意度", "不捏造見證或數據"),
@@ -436,16 +441,22 @@ def check_wordcount(r: Report, p: Page) -> None:
         r.warn("字數", f"主內容中文字 {n}，未達 {MIN_CJK}（提醒，不擋發文；答案講完就停，不為字數擴寫）")
 
 
-def check_cta(r: Report, p: Page, legacy: bool) -> None:
+def cta_for(page: Path) -> str:
+    """這一頁應該用的加好友連結：story-*.html 用 STORY_CTA，其他頁一律 CTA。"""
+    return STORY_CTA if page.match(STORY_GLOB) else CTA
+
+
+def check_cta(r: Report, p: Page, legacy: bool, page: Path) -> None:
+    cta = cta_for(page)
     lin = [h for h in p.hrefs if "lin.ee" in h]
-    ours = [h for h in lin if h.rstrip("/") == CTA]
-    others = sorted({h for h in lin if h.rstrip("/") != CTA})
+    ours = [h for h in lin if h.rstrip("/") == cta]
+    others = sorted({h for h in lin if h.rstrip("/") != cta})
     if others:
-        (r.warn if legacy else r.fail)("CTA 連結", f"出現其他 lin.ee 連結 {others}，官網只能用 {CTA}")
+        (r.warn if legacy else r.fail)("CTA 連結", f"出現其他 lin.ee 連結 {others}，官網只能用 {cta}")
     if len(ours) >= 2:
-        r.ok("CTA 連結", f"{CTA} × {len(ours)}")
+        r.ok("CTA 連結", f"{cta} × {len(ours)}")
     else:
-        (r.warn if legacy else r.fail)("CTA 連結", f"{CTA} 只有 {len(ours)} 個（至少 2 個）")
+        (r.warn if legacy else r.fail)("CTA 連結", f"{cta} 只有 {len(ours)} 個（至少 2 個）")
 
 
 def all_titles(exclude: Path) -> dict[str, str]:
@@ -587,7 +598,7 @@ def check_page(path: Path, legacy: bool, guard: bool) -> Report:
     check_jsonld(r, p, legacy)
     check_links(r, p, path)
     check_wordcount(r, p)
-    check_cta(r, p, legacy)
+    check_cta(r, p, legacy, path)
     check_title_dup(r, p, path)
     if not legacy:
         check_sitemap(r, path)

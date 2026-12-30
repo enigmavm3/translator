@@ -87,7 +87,7 @@ TODAY=$(TZ=Asia/Taipei date +%F); DOW=$(TZ=Asia/Taipei date +%u)   # DOW=1 是�
 ```bash
 python3 _seo/check.py <slug> --guard
 ```
-檢查項目：紅線字 grep、head／meta（GA4、轉換監聽器、cta-ab.js、canonical、og）、JSON-LD 能解析且有 Article／BreadcrumbList（頁面有 FAQ 區塊時另須有 FAQPage，且兩邊題目雙向一致：任一邊多出題目都 FAIL）、站內連結與錨點都存在、`https://lin.ee/vX3Iv8U` ≥2 個且沒有其他 lin.ee、與既有頁標題不重複、sitemap 合法且已收錄新頁、llms.txt 已收錄、git 工作樹只動了允許的檔案。
+檢查項目：紅線字 grep、head／meta（GA4、轉換監聽器、cta-ab.js、canonical、og）、JSON-LD 能解析且有 Article／BreadcrumbList（頁面有 FAQ 區塊時另須有 FAQPage，且兩邊題目雙向一致：任一邊多出題目都 FAIL）、站內連結與錨點都存在、`https://lin.ee/vX3Iv8U` ≥2 個且沒有其他 lin.ee（例外：`story-*.html` 立場文章頁改認 `https://lin.ee/5jNoQ1L`）、與既有頁標題不重複、sitemap 合法且已收錄新頁、llms.txt 已收錄、git 工作樹只動了允許的檔案。
 只提醒、不擋發文（WARN）：主內容中文字未達 1,200、FAQ 題數不在 3–5 題（含完全沒有 FAQ）。（2026-12-18 站長決定）
 - 有 FAIL：照訊息修正後重跑，**最多修 3 輪**。3 輪後仍 FAIL → 失敗處理。
 - WARN 不擋發布，但要逐條判斷，並寫進 log 的 `warnings`。字數、問答題數的 WARN 一律照原文寫進 `warnings`（週報會列出），**不要為了消掉這兩個 WARN 去擴寫或加問答**。
@@ -147,7 +147,7 @@ python3 _seo/check.py <slug> --guard
 - 常見問題（FAQ）：**有讀者真的會問的問題才放，不為湊數硬加**；題數不在 3–5 題（含不放）只會得到提醒。
   - 有放：頁面 `.faq-item` 與 FAQPage JSON-LD 的題目必須是同一組、文字完全一致（雙向比對：JSON-LD 多一題或頁面多一題都會 FAIL），JSON-LD 答案用純文字；模板多出來的 `{{FAQ_Q3}}` 等佔位要在 JSON-LD 與頁面兩邊一起刪掉。
   - 不放：FAQPage 那段 JSON-LD、整個 FAQ 區塊、「這篇能幫你做什麼」裡指向 `#faq` 的那一項要一起刪；模板的「資料來源」`source-box` 放在 FAQ 區塊裡，有來源就移到上一段保留。
-- 至少 2 個 CTA，連結一律 `https://lin.ee/vX3Iv8U`（模板已放 2 個）。
+- 至少 2 個 CTA，連結一律 `https://lin.ee/vX3Iv8U`（模板已放 2 個）。例外：`story-*.html` 立場文章頁用專用管道 `https://lin.ee/5jNoQ1L`（2026-12-21 用戶指示開的「官網文章頁」管道，ID 7518003），頁內另有一小段腳本讓廣告流量照常切換。
 - 示範對話用模板的 `demo-chat` 區塊，每個都要有含「示範」的 `demo-label`，下方附「以上為示範對話，實際翻譯會依對話內容略有不同。」
 - 價值主張一致：capability（各打各的母語、自動互譯、不用下載設定）與 value（省時間、少誤會、雙方安心），不寫技術細節或隱私細節。
 
