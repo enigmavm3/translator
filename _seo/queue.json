@@ -744,9 +744,9 @@
    ],
    "notes": "不寫任何價格或合作方案細節，多群組一律「歡迎來信洽詢」。",
    "priority": 120,
-   "status": "queued",
+   "status": "published",
    "serp_checked_on": "2026-11-07",
-   "published_at": null,
+   "published_at": "2026-12-31",
    "failed_reason": null,
    "commit": null,
    "evidence": [

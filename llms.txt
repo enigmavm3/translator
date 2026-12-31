@@ -74,6 +74,7 @@
 - [中文翻譯印尼文用哪種工具？翻譯 App、LINE 內建翻譯、群組翻譯機器人怎麼選](https://triplehai.com/translator/guide-indonesian-translation-app.html)：和印尼看護、幫傭溝通的三種做法（翻譯 App、LINE 內建翻譯、LINE 群組翻譯機器人）各自適合的情況與限制、一張比較表、3 個判斷問題（多常溝通、面對面或 LINE 上、群組裡有誰）、兩種並用的做法、5 則可複製的中文訊息與印尼文示範對話。
 - [和外籍移工溝通用什麼翻譯工具？翻譯 App 與 LINE 群組翻譯的適用情況](https://triplehai.com/translator/guide-migrant-worker-translation-app.html)：按面對面、一對一傳訊、一群人多種語言、要留紀錄等場合，說明翻譯 App 與 LINE 群組翻譯機器人各適合哪一種，附工廠與家庭可複製的中文訊息及越南文、印尼文示範。
 - [外籍看護怎麼學中文？每天在 LINE 群組裡用，學到的就是最實用的中文](https://triplehai.com/translator/guide-caregiver-learn-chinese.html)：看護每天在 LINE 群組裡邊工作邊學中文：你打中文、她打母語，每一句都有兩種語言；語音會先轉成中文字再翻；進階、商用方案可以按「🔊 中文」聽中文怎麼唸。附中文、印尼文對話（情境示意）。
+- [仲介雙語人員忙不過來？把日常傳話交給群組翻譯的分工做法](https://triplehai.com/translator/guide-agency-bilingual-staff.html)：把仲介每天接到的訊息分成六類（日常交辦、排休日期、情緒衝突、合約證件、就醫、下班後訊息），哪些交給 LINE 群組翻譯讓雇主和移工直接講、哪些仍由雙語同仁處理；導入五步驟（盤點一週電話、挑案件試行、寫名字才找人、第一天發上下班規則、兩週後回顧）、7 則可複製的中文訊息與越南文三方示範對話。
 
 ## 立場文章
 
